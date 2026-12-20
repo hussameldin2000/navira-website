@@ -1,0 +1,597 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="data:," />
+<title>Navira Driver Onboarding Guide</title>
+<style>
+  button, [role="button"], select, summary, a { min-height: 2rem; }
+  body { padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)); }
+  * { box-sizing: border-box; }
+  :root{
+    --bg:#f4f6f8; --surface:#ffffff; --surface2:#eef2f5; --ink:#14232e; --muted:#5a6b76;
+    --line:#d7dee3; --navy:#0f2a44; --navy2:#163a5c; --teal:#0e7c6b; --teal-bg:#e6f4f0;
+    --gold:#c49a2b; --warn-bg:#fdf0e6; --warn-border:#e07b2a; --warn-ink:#7a3a08;
+    --danger-bg:#fdecec; --danger-border:#c0392b; --danger-ink:#7b1d12;
+    --ok-bg:#eaf6ec;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{
+      --bg:#0d141b; --surface:#16222d; --surface2:#1c2c3a; --ink:#e8eef2; --muted:#a7b6c0;
+      --line:#2c3f4f; --navy:#0a1c30; --navy2:#122e4d; --teal:#2fbf9f; --teal-bg:#12332b;
+      --gold:#d9b44a; --warn-bg:#3a2410; --warn-border:#e07b2a; --warn-ink:#ffd9ae;
+      --danger-bg:#3d1712; --danger-border:#e05a4a; --danger-ink:#ffc4ba;
+      --ok-bg:#17301d;
+    }
+  }
+  html{ scroll-behavior:smooth; }
+  @media (prefers-reduced-motion: reduce){ html{ scroll-behavior:auto; } }
+  body{ margin:0; background:var(--bg); color:var(--ink); font-family: Georgia, "Times New Roman", serif; font-size:17px; line-height:1.55; }
+  .sans{ font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif; }
+  .wrap{ max-width:860px; margin:0 auto; padding:0 18px 48px; }
+
+  /* Cover */
+  .cover{ background:var(--navy); color:#fff; margin:0 -18px; padding:34px 22px 28px; }
+  .cover .company{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; letter-spacing:.14em; font-size:12px; font-weight:700; color:var(--gold); text-transform:uppercase; margin:0 0 10px; }
+  .cover h1{ font-size:34px; line-height:1.15; margin:0 0 10px; font-weight:700; }
+  .cover p{ margin:0; color:#cfdce8; font-size:16px; max-width:620px; }
+  .cover .rule{ width:56px; height:4px; background:var(--gold); border-radius:2px; margin:18px 0 0; }
+
+  .intro{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:18px 20px; margin:22px 0; }
+  .intro h2{ margin:0 0 8px; font-size:20px; }
+  .intro p{ margin:0 0 10px; }
+  .intro ul{ margin:6px 0 0; padding-left:20px; }
+  .intro li{ margin:4px 0; }
+
+  /* Index */
+  .index{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:8px 8px 14px; margin:22px 0 30px; }
+  .index h2{ font-size:22px; margin:14px 12px 4px; }
+  .index .part{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin:20px 12px 6px; }
+  .index ol{ list-style:none; margin:0; padding:0; counter-reset:idx; }
+  .index li{ margin:0; }
+  .index a{ display:flex; align-items:center; gap:12px; padding:12px 12px; min-height:48px; text-decoration:none; color:var(--ink); border-radius:10px; font-size:16.5px; }
+  .index a:hover, .index a:focus-visible{ background:var(--surface2); outline:none; }
+  .index a .num{ flex:0 0 34px; width:34px; height:34px; border-radius:50%; background:var(--navy); color:#fff; display:flex; align-items:center; justify-content:center; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-weight:700; font-size:15px; }
+  @media (prefers-color-scheme: dark){ .index a .num{ background:var(--navy2); border:1px solid var(--line); } }
+  .index a .tag{ margin-left:auto; flex:0 0 auto; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:11px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); border:1px solid var(--line); padding:3px 8px; border-radius:999px; }
+  .index a .tag.free{ color:var(--teal); border-color:var(--teal); }
+  .index a .tag.ever{ color:var(--gold); border-color:var(--gold); }
+
+  .parthead{ margin:38px 0 6px; }
+  .parthead .k{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:12px; font-weight:700; letter-spacing:.12em; text-transform:uppercase; color:var(--teal); margin:0 0 4px; }
+  .parthead h2{ font-size:27px; margin:0; line-height:1.2; }
+  .parthead p{ color:var(--muted); margin:6px 0 0; }
+
+  /* Sections */
+  section.step{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:22px 20px 18px; margin:18px 0; scroll-margin-top:14px; }
+  section.step h3{ font-size:22px; line-height:1.25; margin:0 0 4px; display:flex; gap:12px; align-items:flex-start; }
+  section.step h3 .n{ flex:0 0 36px; width:36px; height:36px; border-radius:50%; background:var(--teal); color:#fff; display:flex; align-items:center; justify-content:center; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:16px; font-weight:700; margin-top:2px; }
+  section.step.part1 h3 .n{ background:var(--navy); }
+  @media (prefers-color-scheme: dark){ section.step.part1 h3 .n{ background:var(--navy2); border:1px solid var(--line); } }
+  section.step .what{ color:var(--muted); margin:0 0 14px 48px; font-size:16px; }
+  section.step h4{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:13px; letter-spacing:.08em; text-transform:uppercase; margin:18px 0 6px 48px; color:var(--ink); }
+  section.step ol, section.step ul{ margin:0 0 0 48px; padding-left:20px; }
+  section.step li{ margin:5px 0; }
+  section.step p.body{ margin:0 0 0 48px; }
+  .facts{ margin:14px 0 0 48px; border-top:1px solid var(--line); padding-top:12px; display:grid; gap:8px; }
+  .facts div{ display:flex; gap:10px; font-size:15.5px; }
+  .facts dt{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-weight:700; font-size:12px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); flex:0 0 108px; padding-top:3px; }
+  .facts dd{ margin:0; }
+  .watch{ margin:16px 0 0 48px; background:var(--warn-bg); border:1px solid var(--warn-border); color:var(--warn-ink); border-radius:10px; padding:12px 14px; font-size:15.5px; }
+  .watch strong{ display:block; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:12px; letter-spacing:.08em; text-transform:uppercase; margin-bottom:4px; }
+  .watch p{ margin:0; }
+  .good{ margin:16px 0 0 48px; background:var(--teal-bg); border-radius:10px; padding:12px 14px; font-size:15.5px; }
+  .good p{ margin:0; }
+  .back{ display:inline-flex; align-items:center; gap:6px; margin:16px 0 0 48px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:14px; font-weight:600; color:var(--teal); text-decoration:none; padding:8px 4px; min-height:40px; }
+  .back:hover{ text-decoration:underline; }
+  .shot{ margin:20px 0 6px 48px; }
+  .shot img{ display:block; width:100%; height:auto; border:1px solid var(--line); border-radius:12px; background:var(--surface2); }
+  .shot figcaption{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-size:13.5px; line-height:1.45; color:var(--muted); margin-top:8px; }
+  code, .mono{ font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size:.92em; background:var(--surface2); padding:1px 6px; border-radius:6px; }
+  .btnname{ font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; font-weight:700; font-size:.92em; }
+
+  .note{ background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:20px; margin:18px 0; }
+  .note h3{ margin:0 0 8px; font-size:20px; }
+  .note p, .note li{ font-size:16px; }
+  .note ul, .note ol{ padding-left:20px; margin:6px 0; }
+  .finish{ background:var(--navy); color:#fff; border-radius:14px; padding:24px 22px; margin:28px 0 10px; }
+  .finish h2{ margin:0 0 8px; font-size:24px; }
+  .finish p{ color:#cfdce8; margin:0 0 8px; }
+  .finish p:last-child{ margin:0; }
+  footer{ text-align:center; color:var(--muted); font-size:14px; padding:18px 0 8px; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  footer a{ color:var(--teal); }
+  @media (max-width:560px){
+    .cover h1{ font-size:29px; }
+    section.step h3, section.step .what, section.step h4, section.step ol, section.step ul, section.step p.body, .facts, .watch, .good, .back, .shot{ margin-left:0; }
+    section.step ol, section.step ul{ padding-left:22px; }
+    .facts div{ flex-direction:column; gap:2px; }
+    .facts dt{ flex:none; }
+    .index a .tag{ display:none; }
+  }
+  @media print{
+    body{ background:#fff; } .back{ display:none; } section.step, .index, .intro, .note{ break-inside:avoid; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="cover">
+    <p class="company">Navira Global LLC</p>
+    <h1>Driver Onboarding Guide</h1>
+    <p>From your invitation email to your last requirement — every step, in order, in simple words. Do one step at a time. If you get stuck, send Navira a screenshot. Do not give up — we will guide you.</p>
+    <div class="rule"></div>
+  </header>
+
+  <div class="intro">
+    <h2>Before you start — please prepare</h2>
+    <p>Use your <strong>legal name exactly as it is on your Washington driver license</strong> in every step.</p>
+    <ul>
+      <li>Your Washington driver license</li>
+      <li>A clear photo of your face — no hat, no sunglasses</li>
+      <li>Your email — the same email where you received the invitation</li>
+      <li>A quiet place and good light for the tests</li>
+    </ul>
+  </div>
+
+  <nav class="index" id="index" aria-label="Guide index">
+    <h2>Index — tap a heading to go to its page</h2>
+
+    <p class="part">Part 1 — Getting started</p>
+    <ol>
+      <li><a href="#s1"><span class="num">1</span> Open the invitation email link</a></li>
+      <li><a href="#s2"><span class="num">2</span> Create your username and password</a></li>
+      <li><a href="#s3"><span class="num">3</span> Accept the Terms &amp; Conditions</a></li>
+      <li><a href="#s4"><span class="num">4</span> Download the Contractor Compliance app</a></li>
+      <li><a href="#s5"><span class="num">5</span> Add your phone number in Settings</a></li>
+    </ol>
+
+    <p class="part">Part 2 — The 12 requirements</p>
+    <ol>
+      <li><a href="#r1"><span class="num">1</span> A1 Disclosure and Authorization <span class="tag">Sign in app</span></a></li>
+      <li><a href="#r2"><span class="num">2</span> A1 Driver Information <span class="tag">Fill in app</span></a></li>
+      <li><a href="#r3"><span class="num">3</span> A1 Driver Photo <span class="tag">Upload</span></a></li>
+      <li><a href="#r4"><span class="num">4</span> A1 English Language Proficiency — Hallo <span class="tag">Test + upload</span></a></li>
+      <li><a href="#r5"><span class="num">5</span> EverDriven Drug &amp; Alcohol Test Results <span class="tag">Last step</span></a></li>
+      <li><a href="#r6"><span class="num">6</span> Background Check Results — Washington <span class="tag ever">EverDriven does it</span></a></li>
+      <li><a href="#r7"><span class="num">7</span> Background County Check Results <span class="tag ever">EverDriven does it</span></a></li>
+      <li><a href="#r8"><span class="num">8</span> EverDriven Safe Ride Education Course <span class="tag">Course + upload</span></a></li>
+      <li><a href="#r9"><span class="num">9</span> OSPI / PSESD Fingerprinting <span class="tag">$95 in app</span></a></li>
+      <li><a href="#r10"><span class="num">10</span> WA Mandated Reporter Training <span class="tag free">Free</span></a></li>
+      <li><a href="#r11"><span class="num">11</span> Washington Driver's License <span class="tag">Upload</span></a></li>
+      <li><a href="#r12"><span class="num">12</span> Washington Driving Record Release — MVR <span class="tag">Print + sign</span></a></li>
+    </ol>
+
+    <p class="part">Help</p>
+    <ol>
+      <li><a href="#car"><span class="num">?</span> About your car papers</a></li>
+      <li><a href="#money"><span class="num">$</span> The one clear rule about money</a></li>
+      <li><a href="#declined"><span class="num">!</span> If a document is declined</a></li>
+    </ol>
+  </nav>
+
+  <!-- ================= PART 1 ================= -->
+  <div class="parthead">
+    <p class="k">Part 1</p>
+    <h2>Getting started</h2>
+    <p>Five steps to open your account. Do them in order.</p>
+  </div>
+
+  <section class="step part1" id="s1">
+    <h3><span class="n">1</span> Open the invitation email link</h3>
+    <p class="what">Navira added you to Contractor Compliance. Your invitation comes by email. This email is the only safe door into your account.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Open your email inbox.</li>
+      <li>Find the email from <strong>Contractor Compliance</strong> with the subject: <strong>“You Have Been Added to NAVIRA GLOBAL LLC.”</strong></li>
+      <li>The email says you were added to Contractor Compliance as part of NAVIRA GLOBAL LLC. Tap the link in the email — <strong>“click here to create your password.”</strong></li>
+      <li>If the link does not work, the email also has a <strong>token</strong> (a code). Copy it and paste it in the field on the page when it asks.</li>
+      <li>Cannot find the email? Check your <strong>Spam / Junk</strong> folder first. If it is not there, tell Navira — do <strong>not</strong> create a second account.</li>
+    </ol>
+    <dl class="facts">
+      <div><dt>Cost</dt><dd>Free.</dd></div>
+      <div><dt>Help</dt><dd>Contractor Compliance support: 1-800-452-0863 · support@contractorcompliance.io</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>Start <strong>only</strong> from this email link. This link is made for you — it opens your own account with Navira. Do not start from a fresh “sign up” page; that is for companies, not for drivers.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step part1" id="s2">
+    <h3><span class="n">2</span> Create your username and password</h3>
+    <p class="what">The invitation link opens a page called <strong>“Reset your password.”</strong> Do not worry — this is normal. This page is where you create your password for the first time. Your email is your username.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Type your <strong>Email</strong> — the same email that received the invitation.</li>
+      <li>Type a new <strong>Password</strong>.</li>
+      <li>Type the same password again in <strong>Password Confirmation</strong>.</li>
+      <li>Tap <span class="btnname">RESET</span>. The button stays off until all fields are filled correctly.</li>
+    </ol>
+    <h4>Password rules — your password must have all four</h4>
+    <ul>
+      <li>At least one <strong>small letter</strong> (a–z)</li>
+      <li>At least one <strong>CAPITAL letter</strong> (A–Z)</li>
+      <li>At least one <strong>number</strong> (0–9)</li>
+      <li>At least one <strong>symbol</strong> (! @ # $ % ^ &amp; *)</li>
+    </ul>
+    <p class="body" style="margin-top:10px;">Example of the style only: <span class="mono">Drive2026!</span> — make your own password, keep it private, and do not share it with anyone, not even by text message.</p>
+    <dl class="facts">
+      <div><dt>Cost</dt><dd>Free.</dd></div>
+      <div><dt>On the page</dt><dd>“Remember password? Login Here” · “Need Help? Call 1-800-452-0863”</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>If RESET does not turn on, one rule is missing. Check: small letter + CAPITAL + number + symbol, and the two passwords must match exactly.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step part1" id="s3">
+    <h3><span class="n">3</span> Accept the Terms &amp; Conditions</h3>
+    <p class="what">After your password is set, your dashboard opens — but a pop-up covers it: <strong>“VelocityEHS Contractor Compliance Terms &amp; Conditions.”</strong> You must accept to continue.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Read the pop-up if you can.</li>
+      <li>Tap <span class="btnname">I ACCEPT</span>. It is the <strong>only</strong> button — there is no Close, Decline, or Skip.</li>
+      <li>Your dashboard opens. You are now inside your account.</li>
+    </ol>
+    <dl class="facts">
+      <div><dt>Cost</dt><dd>Free.</dd></div>
+      <div><dt>Proof</dt><dd>Your Settings later show the date and time you accepted the Terms of Service and Privacy Policy.</dd></div>
+    </dl>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step part1" id="s4">
+    <h3><span class="n">4</span> Download the Contractor Compliance app</h3>
+    <p class="what">You can work on the website or in the phone app. The app makes uploads easier. Download it and sign in with the email and password you just created.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>On Android: open <strong>Google Play</strong>. On iPhone: open the <strong>App Store</strong>.</li>
+      <li>Search for <strong>Contractor Compliance</strong> and download the app. The invitation email footer also has the App Store and Google Play download links.</li>
+      <li>Open the app and sign in with your email and your new password.</li>
+      <li>You will see your dashboard: <strong>Employee Compliance: Incomplete</strong>, with tabs <span class="btnname">REQUIREMENTS</span>, <span class="btnname">POSITIONS</span>, and <span class="btnname">FACILITIES</span>.</li>
+      <li>On the <span class="btnname">REQUIREMENTS</span> tab you will see your <strong>12 requirements</strong>, all marked <strong>NOT COMPLETED</strong>. That is normal at the start.</li>
+      <li>To open a requirement, tap its name or its button (for example “CLICK HERE TO COMPLETE THE FORM” or “CLICK HERE TO UPLOAD FILE(S)”). Pressing BACK returns to the list and changes nothing.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/01-dashboard.png" alt="Contractor Compliance dashboard from an example driver account: Employee Compliance at 0 percent, with the list of 12 requirements below, each marked Not Completed" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — your dashboard after you sign in: Employee Compliance at 0%, with your 12 requirements listed below, each marked NOT COMPLETED at the start. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>Cost</dt><dd>The app is free.</dd></div>
+      <div><dt>Menu</dt><dd>Home · Submissions · Knowledge Base · Settings · Logout</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>Uploads do <strong>not</strong> happen on the Submissions page. Every upload happens <strong>inside its own requirement</strong>. The Submissions page only shows your history later.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step part1" id="s5">
+    <h3><span class="n">5</span> Add your phone number in Settings</h3>
+    <p class="what">Your account is not complete until your phone number is in Settings. The phone field is <strong>required</strong> — the save button stays off until you fill it.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Open the menu and tap <span class="btnname">Settings</span>.</li>
+      <li>Under <strong>Personal Information</strong>, check your First Name and Last Name. Your Email is shown and cannot be changed there.</li>
+      <li>Type your <strong>Phone Number</strong>. The page says “This field is required.”</li>
+      <li>Language: <strong>English</strong>.</li>
+      <li>Tap <span class="btnname">UPDATE INFORMATION</span>.</li>
+      <li>You can also add your photo in Settings (EDIT PHOTO / UPLOAD PHOTO) and change your password there later — a new password must follow the same four rules from Step 2.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/02-settings-phone.png" alt="Settings page from an example driver account: Personal Information with First Name, Last Name, a hidden email address, and the Phone Number field marked This field is required" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Settings: Personal Information, with the Phone Number field marked “This field is required.” The email address is hidden in this example.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>Cost</dt><dd>Free.</dd></div>
+      <div><dt>Remember</dt><dd>Keep your email and app notifications ON. Later, a random drug-test selection gives you only 24 hours to respond.</dd></div>
+    </dl>
+    <div class="good"><p><strong>Remember:</strong> if your phone number changes, update it here in Settings, so Navira and EverDriven can always reach you.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <!-- ================= PART 2 ================= -->
+  <div class="parthead">
+    <p class="k">Part 2</p>
+    <h2>The 12 requirements</h2>
+    <p>All 12 are EverDriven requirements. Work on them one by one. A requirement is finished only when it shows <strong>Approved</strong> — “uploaded” is not the same as “approved.” Requirements 6 and 7 are not yours: EverDriven does them.</p>
+  </div>
+
+  <section class="step" id="r1">
+    <h3><span class="n">1</span> A1 Disclosure and Authorization</h3>
+    <p class="what"><strong>Full name in the app:</strong> A1 Disclosure and Authorization to Obtain Investigative Reports — Federal. This form gives EverDriven Technologies, LLC your permission to order background (consumer / investigative) reports about you, through Accurate Background.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Open the requirement and tap <span class="btnname">CLICK HERE TO COMPLETE THE FORM</span>.</li>
+      <li>Read the disclosure text.</li>
+      <li>Type your <strong>Signature</strong> in the signature box.</li>
+      <li>Enter the <strong>Date</strong> (month / day / year).</li>
+      <li>Check <strong>“I AGREE.”</strong> — by checking it, you agree that this is your signature.</li>
+      <li>You may also check the box to receive a free copy of your consumer reports.</li>
+      <li>Use <span class="btnname">Preview</span> to check, <span class="btnname">Save Draft</span> to save, then submit.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/03-req1-disclosure.png" alt="Requirement 1 page from an example driver account: A1 Disclosure and Authorization to Obtain Investigative Reports - Federal, with the background check disclosure text" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 1: the A1 Disclosure and Authorization form page. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>Nothing — this is a form inside the app.</dd></div>
+      <div><dt>Expiration</dt><dd>None. The form has its own date field.</dd></div>
+      <div><dt>Cost</dt><dd>None.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>Only <strong>you</strong> can complete and sign this form, in <strong>your own</strong> app. Navira cannot open it or sign it for you. Nobody can sign for you — ever.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r2">
+    <h3><span class="n">2</span> A1 Driver Information</h3>
+    <p class="what">A long form with your personal information and license information. Type everything exactly as it is on your license and your documents.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Tap <span class="btnname">CLICK HERE TO COMPLETE THE FORM</span>.</li>
+      <li>Fill in: First Name, Last Name, Email.</li>
+      <li>Fill in your address: Physical Address 1 and 2, City, State, Postal Code. Answer “Is your mailing address the same as your physical address?” — if No, fill in the mailing address fields too.</li>
+      <li>Fill in: Driver's License Number, License State, License Expiration (Month / Day / Year).</li>
+      <li>Fill in: Date of Birth (Month / Day / Year), Social Security Number, Phone Number and Phone Type.</li>
+      <li>Fill in: Hair Color, Eye Color, Height (Feet / Inches), Weight, Gender.</li>
+      <li>Fill in your Emergency Contact: First Name, Last Name, Phone, Phone Type, Relation.</li>
+      <li>Use <span class="btnname">Preview</span> to check everything, then <span class="btnname">Save Draft</span> / submit.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/04-req2-driver-information.png" alt="Requirement 2 page from an example driver account: the A1 Driver Information form" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 2: the A1 Driver Information form. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>Nothing — this is a typed form inside the app.</dd></div>
+      <div><dt>Expiration</dt><dd>Your license expiration date is typed inside this form as month / day / year.</dd></div>
+      <div><dt>Cost</dt><dd>None.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>The form warns: <strong>DO NOT add special characters such as ( ) - *</strong> on this form. Type your Social Security Number with <strong>no dashes</strong> (9 numbers only). Email addresses cannot contain underscores. This form holds your most private information — type it yourself in your own app. <strong>Never send your SSN by text message or chat.</strong></p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r3">
+    <h3><span class="n">3</span> A1 Driver Photo</h3>
+    <p class="what">Upload one clear photo of yourself.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Open the requirement. Buttons: <span class="btnname">VIEW FILE</span> / <span class="btnname">UPLOAD FILE(S)</span>.</li>
+      <li>Take a fresh photo in good light, face fully visible, looking at the camera.</li>
+      <li>Upload the photo.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/05-req3-driver-photo.png" alt="Requirement 3 page from an example driver account: the A1 Driver Photo upload page" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 3: the A1 Driver Photo page, where you upload your photo. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>One photo of yourself.</dd></div>
+      <div><dt>Expiration</dt><dd>None.</dd></div>
+      <div><dt>Cost</dt><dd>None.</dd></div>
+      <div><dt>Allowed</dt><dd>Eyeglasses and religious garments are accepted.</dd></div>
+      <div><dt>Not allowed</dt><dd>No masks, no sunglasses, no bandanas, no hats.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>A photo with a hat gets <strong>declined</strong>. Take the hat off, take sunglasses off, show your full face.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r4">
+    <h3><span class="n">4</span> A1 English Language Proficiency — Hallo</h3>
+    <p class="what">You take the <strong>Hallo.ai</strong> English test, then upload a copy of your score report in the app.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li><strong>First, contact Navira.</strong> The app says: “Please contact the Service Provider for access.” Navira sends you the Hallo invitation link.</li>
+      <li>When your link arrives, do not wait — the link expires in <strong>7 days</strong>.</li>
+      <li>Choose a quiet place with good light. You need a laptop or phone with camera and microphone on, and your ID with your legal name.</li>
+      <li>Look only at the text and the camera. Moving around or looking away can count as cheating.</li>
+      <li>Finish the test in one sitting — allow up to about 1 hour.</li>
+      <li>After the test, download your <strong>score report</strong>.</li>
+      <li>Go back to this requirement in Contractor Compliance and upload the score report.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/06-req4-english-hallo.png" alt="Requirement 4 page from an example driver account: the A1 English Language Proficiency Hallo page" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 4: the English Language Proficiency (Hallo) page. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>A copy of your Hallo score report.</dd></div>
+      <div><dt>Expiration</dt><dd>None shown for the upload. The Hallo invitation link itself expires in 7 days.</dd></div>
+      <div><dt>Cost</dt><dd>None shown in the app. Navira arranges your access — ask Navira before you pay anything.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>You cannot start this one alone — without Navira's invitation link there is nothing to take. And do not confuse this upload with the test itself: first pass the test, then upload the report. Uploaded is not finished — wait for <strong>Approved</strong>.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r5">
+    <h3><span class="n">5</span> EverDriven Drug &amp; Alcohol Test Results</h3>
+    <p class="what">This requirement holds your drug and alcohol test results. <strong>EverDriven uploads the Checkr test results</strong> here. It covers a Pre-Service 5-panel drug test, Random 5-panel drug tests, and a Post-Accident 5-panel drug test and/or alcohol (BAC) test.</p>
+    <h4>What you do</h4>
+    <ol>
+      <li>The drug test comes <strong>last</strong> in the process, unless EverDriven tells you otherwise. Do not try to do it early.</li>
+      <li>When you receive the drug-test invitation / code, follow its instructions and go within the time given.</li>
+      <li>Tell Navira when it is done.</li>
+      <li>After you start work, random testing can happen at any time. Keep your email and app notifications ON.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/07-req5-drug-alcohol.png" alt="Requirement 5 page from an example driver account: the EverDriven Drug and Alcohol Test Results page" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 5: the Drug &amp; Alcohol Test Results page. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>Normally nothing — EverDriven uploads the Checkr results. The requirement does show an upload button (“CLICK HERE TO UPLOAD FILE(S)”).</dd></div>
+      <div><dt>Expiration</dt><dd>None shown.</dd></div>
+      <div><dt>Cost</dt><dd>None shown in the app.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>If you are selected for a <strong>random</strong> drug test, you have only <strong>24 hours</strong> to engage or you are removed. Not completing a test in a timely manner can disqualify you. Check your email and the app every day.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r6">
+    <h3><span class="n">6</span> Background Check Results — Washington</h3>
+    <p class="what"><strong>Full name in the app:</strong> EverDriven Only: Accurate Background Check Results — Washington. This one is <strong>not yours</strong>. It is EverDriven's own action.</p>
+    <h4>What you do</h4>
+    <ol>
+      <li>Nothing. Leave it alone.</li>
+      <li>In the list, its Action column shows only the words <strong>“EverDriven Action Required.”</strong> It is not a button.</li>
+    </ol>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>Nothing. There is no form and no upload for you.</dd></div>
+      <div><dt>Expiration</dt><dd>None.</dd></div>
+      <div><dt>Cost</dt><dd>You do not pay for the background check. EverDriven pays for it and charges Navira — the driver does not pay it.</dd></div>
+    </dl>
+    <div class="good"><p><strong>Do not worry</strong> if you tap it and nothing happens — that is correct. This one is EverDriven's job, not yours. Your part of the background check is Requirement 1, the Disclosure you signed.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r7">
+    <h3><span class="n">7</span> Background County Check Results</h3>
+    <p class="what"><strong>Full name in the app:</strong> EverDriven Only: Accurate Background County Check Results. Same as Requirement 6 — this is <strong>EverDriven's own action</strong>, outside the app.</p>
+    <h4>What you do</h4>
+    <ol>
+      <li>Nothing. Leave it alone.</li>
+      <li>Its Action column shows only <strong>“EverDriven Action Required”</strong> — text only, not a button.</li>
+    </ol>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>Nothing. No form and no upload for you.</dd></div>
+      <div><dt>Expiration</dt><dd>None.</dd></div>
+      <div><dt>Cost</dt><dd>None for you.</dd></div>
+    </dl>
+    <div class="good"><p><strong>Do not worry</strong> that it stays “Not Completed” for a while. EverDriven and Accurate handle it on their side. If EverDriven ever asks you for information, answer quickly and tell Navira, so your file does not stop.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r8">
+    <h3><span class="n">8</span> EverDriven Safe Ride Education Course</h3>
+    <p class="what">Take the EverDriven SafeRide Education Course online, pass it, then upload a copy of your certificate.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Open the requirement and tap <span class="btnname">CLICK HERE TO VIEW URL</span>. It opens the course site: <span class="mono">everdriven.talentlms.com</span> (TalentLMS).</li>
+      <li>Sign up / log in on the course site and take the course. Watch the video carefully and answer the practice questions — the exam questions come from them.</li>
+      <li>Pass the course and download your <strong>certificate</strong>.</li>
+      <li>Back in Contractor Compliance, tap <span class="btnname">CLICK HERE TO UPLOAD FILE(S)</span> and upload the certificate.</li>
+      <li>For the expiration date, use <strong>the certificate's own expiration date</strong> — the app says: “Use the document expiration to set the date in Contractor Compliance.”</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/08-req8-safe-ride.png" alt="Requirement 8 page from an example driver account: the EverDriven Safe Ride Education Course page" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 8: the Safe Ride Education Course page. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>A copy of your Safe Ride certificate.</dd></div>
+      <div><dt>Expiration</dt><dd>Use the date printed on your certificate. The requirement is valid for 120 months.</dd></div>
+      <div><dt>Cost</dt><dd>No price is shown in Contractor Compliance or on the course landing page. Drivers have paid $25 on the course side — keep that receipt. Ask Navira before you pay anything you are not sure about.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>Finishing the course is not the end. You must <strong>upload the certificate</strong> and enter its expiration date. And keep your $25 receipt if you paid — you will need it for reimbursement (see “The one clear rule about money”).</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r9">
+    <h3><span class="n">9</span> OSPI / PSESD Fingerprinting</h3>
+    <p class="what">You go to a fingerprint appointment at Puget Sound ESD (PSESD). Fingerprinting and OSPI processing are done at the same appointment. Then you upload a copy of your appointment receipt — the receipt must show payment confirmation.</p>
+    <h4>Steps — book early, appointments fill fast</h4>
+    <ol>
+      <li>Book your appointment as early as you can. Slots fill fast — in our experience the first open slot can be about 2 weeks away.</li>
+      <li>When you book, choose carefully: <strong>Reason: School District</strong>. <strong>Employer: Bethel School District</strong>. Service code: <span class="mono">ORINW9R6U</span>.</li>
+      <li>Book with your name <strong>exactly as on your WA license</strong>.</li>
+      <li>Bring your ID to the appointment.</li>
+      <li>Pay at the appointment (see Cost below) and <strong>keep the receipt and the confirmation</strong>.</li>
+      <li>In the app, open this requirement (<span class="btnname">VIEW FILE</span> / <span class="btnname">UPLOAD FILE(S)</span>) and upload a copy of the receipt that states payment confirmation.</li>
+      <li>Send Navira a screenshot of your confirmation and receipt too.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/09-req9-fingerprinting.png" alt="Requirement 9 page from an example driver account: the OSPI PSESD Fingerprinting page" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 9: the Fingerprinting page, where you upload your appointment receipt. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>A copy of your fingerprint appointment receipt showing payment confirmation.</dd></div>
+      <div><dt>Expiration</dt><dd>None shown.</dd></div>
+      <div><dt>Cost</dt><dd><strong>$95 total, as stated in the app</strong> — $50 for WSP / FBI / OSPI and $45 for PSESD. You pay it at the PSESD / OSPI appointment, <strong>not</strong> inside Contractor Compliance. The real amount at booking can differ — keep the receipt for the exact amount you paid.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>Two common mistakes: choosing <strong>“Contract Company”</strong> as the reason (wrong — it must be <strong>School District / Bethel School District</strong>), and waiting for a “better day” (wrong — book the <strong>first available</strong> date). If no slot is open, send Navira a screenshot before you give up.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r10">
+    <h3><span class="n">10</span> WA Mandated Reporter Training</h3>
+    <p class="what">A required Washington training about protecting children. You take it online through the Alliance learning portal — about <strong>1.5 credit hours</strong> — then download your certificate and upload it.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Open the requirement and tap <span class="btnname">CLICK HERE TO VIEW URL</span> to open the training portal.</li>
+      <li>On the portal, select <strong>“Create a new account”</strong> and create your free account.</li>
+      <li>Complete the WA Mandated Reporter Training course.</li>
+      <li>Download your <strong>certificate</strong>.</li>
+      <li>Back in the app, tap <span class="btnname">CLICK HERE TO UPLOAD FILE(S)</span> and upload the certificate.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/10-req10-mandated-reporter.png" alt="Requirement 10 page from an example driver account: the WA Mandated Reporter Training page" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 10: the WA Mandated Reporter Training page. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>Your training certificate.</dd></div>
+      <div><dt>Expiration</dt><dd>None shown.</dd></div>
+      <div><dt>Cost</dt><dd>Free. The portal account is free.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>Finishing the training but <strong>not uploading the certificate</strong> is the common mistake. The step is finished only when the uploaded certificate shows <strong>Approved</strong>.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r11">
+    <h3><span class="n">11</span> Washington Driver's License</h3>
+    <p class="what">Upload a copy of your Washington driver's license — and enter its expiration date. The expiration date is <strong>required</strong>: you cannot submit without it.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Open the requirement and tap <span class="btnname">CLICK HERE TO UPLOAD FILE(S)</span>.</li>
+      <li>Take a clear photo of your license — flat, good light, all corners visible, nothing blurry.</li>
+      <li>Tap <span class="btnname">SELECT FILES</span> and choose the photo. The SUBMIT button stays off until a file is chosen.</li>
+      <li>Enter the <strong>Expiration Date</strong> — copy it exactly from your license.</li>
+      <li>Tap <span class="btnname">SUBMIT</span>.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/11-req11-wa-license.png" alt="Requirement 11 page from an example driver account: the Washington Driver's License upload page" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 11: the Washington Driver's License upload page. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>A copy (clear photo / file) of your driver's license.</dd></div>
+      <div><dt>Expiration</dt><dd><strong>Required.</strong> Enter the license expiration date in the date field before you submit.</dd></div>
+      <div><dt>Cost</dt><dd>None.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>Forgetting the expiration date is the most common failure — the same mistake (“date of expiration is missing”) gets documents declined. Also: a blurry photo or a cut-off corner = declined. Check the photo before you send it.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <section class="step" id="r12">
+    <h3><span class="n">12</span> Washington Driving Record Release — MVR</h3>
+    <p class="what"><strong>Full name in the app:</strong> Washington — Driving Record Release of Interest. This form gives permission to release your driving record. You print it, fill it by hand, sign it, and upload it back.</p>
+    <h4>Steps</h4>
+    <ol>
+      <li>Open the requirement and tap <span class="btnname">CLICK HERE TO VIEW FILE</span> to get the attached form.</li>
+      <li><strong>Print</strong> the form on paper.</li>
+      <li>Fill it in <strong>by hand</strong>, clearly: your legal name exactly as on your WA license, and today's date where the form asks for it.</li>
+      <li><strong>Sign</strong> it by hand at the bottom.</li>
+      <li>Take a clear photo of the <strong>full page</strong> — nothing cut off.</li>
+      <li>Tap <span class="btnname">CLICK HERE TO UPLOAD FILE(S)</span> and upload the photo.</li>
+    </ol>
+    <figure class="shot"><img src="guide-assets/12-req12-mvr.png" alt="Requirement 12 page from an example driver account: the Washington Driving Record Release of Interest MVR page" width="1000" height="1415" loading="lazy" decoding="async" /><figcaption>What you will see — Requirement 12: the Washington Driving Record Release (MVR) page. Example account shown.</figcaption></figure>
+    <dl class="facts">
+      <div><dt>You upload</dt><dd>The completed, handwritten, signed form (full-page photo).</dd></div>
+      <div><dt>Expiration</dt><dd>None shown.</dd></div>
+      <div><dt>Cost</dt><dd>None.</dd></div>
+    </dl>
+    <div class="watch"><strong>Watch out</strong><p>It must be a <strong>fresh, handwritten</strong> form. Typed or electronically filled forms, an old date, or a cut-off page get <strong>declined</strong> — if that happens, print a new copy and write it again by hand. You fill and sign it yourself; nobody can do it for you.</p></div>
+    <a class="back" href="#index">↑ Back to index</a>
+  </section>
+
+  <!-- ================= HELP ================= -->
+  <div class="parthead">
+    <p class="k">Help</p>
+    <h2>Three things every driver asks</h2>
+  </div>
+
+  <section class="note" id="car">
+    <h3>About your car papers</h3>
+    <p>Your driver account may show <strong>no vehicle section at all</strong> — no car form and no vehicle upload in your requirements list. Your Facilities tab may show only “Washington Driver.” <strong>That is normal. Do not worry, and do not search for a place to upload car papers.</strong></p>
+    <p>Vehicle papers are handled on <strong>Navira's side</strong>: Navira creates a record (“Resource”) for your car, with its own items — Certified Vehicle Inspection, A1 Vehicle Information, Vehicle Registration, and Driver's Personal Proof of Insurance. If Navira needs a paper from you, we will tell you exactly which paper and where to send it. Expiry dates must match the dates on your documents exactly.</p>
+    <a class="back" href="#index" style="margin-left:0;">↑ Back to index</a>
+  </section>
+
+  <section class="note" id="money">
+    <h3>The one clear rule about money</h3>
+    <p><strong>You never pay Navira or Hussam personally.</strong></p>
+    <ul>
+      <li>Your invitation, your account, and the app are <strong>free</strong>.</li>
+      <li>A few official steps are paid by you <strong>directly to the official company</strong> — for example, fingerprinting at your PSESD appointment, and the Safe Ride course on its course site.</li>
+      <li><strong>Keep every receipt.</strong></li>
+      <li>Navira reimburses your onboarding costs <strong>after you finish onboarding successfully and complete your first successful trip</strong>. If onboarding is not finished, there is no reimbursement.</li>
+      <li>If you are not sure about any payment, <strong>ask Navira before you pay</strong>.</li>
+    </ul>
+    <a class="back" href="#index" style="margin-left:0;">↑ Back to index</a>
+  </section>
+
+  <section class="note" id="declined">
+    <h3>If a document is declined</h3>
+    <p>Do not worry — this is normal, and it happens to many drivers.</p>
+    <ol>
+      <li>Read the reviewer's note. It says exactly what to fix.</li>
+      <li>Fix only that one thing.</li>
+      <li>Upload again the same day.</li>
+      <li>If you do not understand the note, send Navira a screenshot.</li>
+    </ol>
+    <p><strong>Uploaded ≠ Approved.</strong> Your step is finished only when it shows <strong>Approved</strong>.</p>
+    <a class="back" href="#index" style="margin-left:0;">↑ Back to index</a>
+  </section>
+
+  <div class="finish">
+    <h2>Your finish line</h2>
+    <p>You are ready when every requirement that is yours shows <strong>Approved</strong>: disclosure · driver information · photo · Hallo · Safe Ride · fingerprint · Mandated Reporter · license · MVR — with the background checks completed by EverDriven and the drug test done last.</p>
+    <p>Then Navira tells EverDriven you are ready, and we stay in touch about trips. Welcome to the Navira team — one step at a time, we are with you.</p>
+  </div>
+
+  <footer>
+    Navira Global LLC · <a href="https://naviragloballlc.com">naviragloballlc.com</a> · info@naviragloballlc.com<br />
+    Contractor Compliance support: 1-800-452-0863 · support@contractorcompliance.io
+  </footer>
+
+</div>
+</body>
+</html>
